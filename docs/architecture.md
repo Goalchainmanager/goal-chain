@@ -71,26 +71,19 @@ technical references are not deployment instructions.
 
 ## Consensus and participation
 
-The genesis launches with four validator identities. Their current owners and
-effective decentralization cannot be inferred from four public IPs. External
-validator registration is supported by SDK staking; the active set is selected
-by stake within the live maximum. Governance is stake-weighted, not
-one-person-one-vote or the issuance multisig.
+The network launched with four validators. Registration is permissionless
+through SDK staking, with no team approval or founder allowlist. The active
+set is selected by bonded stake within the current maximum. Governance is
+stake-weighted and separate from the issuance multisig.
 
 Use `network/genesis.json` for exact launch parameters and a trusted live native
-query for current values. A genesis declaration is not proof parameters have
-never changed. Public EVM RPC does not expose a complete authenticated live
-staking/validator view.
+query for current values. Native staking queries use CometBFT RPC.
 
-## Explicit limitations
+## Interfaces
 
-- No independent security audit, formal verification, external certification
-  or measured transaction-throughput claim is made.
-- Native staking/bank messages and EVM transactions are different formats.
-  Explorer EVM history does not constitute complete native token movement.
-- Native-coin wallet recognition, warning removal, logos, pricing feeds and
-  exchange listings are outside consensus and require third-party acceptance.
-- Public EVM endpoints are shared services, not unlimited capacity or SLAs.
-- A compiled Windows executable is not target-device acceptance.
-- Source publication does not automatically coordinate live-node upgrades.
-- Source inventory hashes are integrity checks, not signed release attestations.
+EVM applications use the public HTTPS JSON-RPC endpoints. Native bank,
+staking and distribution operations use Cosmos SDK transactions through a
+node's secured CometBFT connection. See the [operator guide](wallet.md) and
+[staking reference](staking.md) for commands.
+
+Build and platform acceptance records are maintained in [verification.md](verification.md).

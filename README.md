@@ -1,8 +1,8 @@
 # GOAL Chain node
 
-Source distribution for the GOAL Chain Cosmos EVM application, Linux node
-manager and Windows command-line operator client. This is **not** the explorer,
-mining application or a hosted wallet.
+GOAL Chain is an EVM-compatible proof-of-stake blockchain built on Cosmos EVM.
+This repository contains the protocol source overlay, reproducible build
+tooling, Linux node manager and Windows command-line operator client.
 
 | Mainnet | Value |
 | --- | --- |
@@ -20,8 +20,9 @@ The source is pinned to Cosmos EVM v0.7.3, upstream commit
 
 - **Repository:** https://github.com/Goalchainmanager/goal-chain
 - **License:** Apache-2.0 for original GOAL contributions; upstream terms retained.
-- **Release channel:** source preview, not an approved stable binary distribution.
-See [verification evidence](docs/verification.md) for what was actually tested.
+- **Builds and tests:** [GitHub Actions](https://github.com/Goalchainmanager/goal-chain/actions)
+- **Software:** [Releases](https://github.com/Goalchainmanager/goal-chain/releases)
+- **Build records:** [Verification](docs/verification.md)
 
 ## Start here
 
@@ -31,8 +32,10 @@ See [verification evidence](docs/verification.md) for what was actually tested.
 4. [Become a validator, delegate and withdraw rewards](docs/staking.md)
 5. [Maintain and recover a node safely](docs/operations.md)
 6. [Architecture, monetary policy and authority](docs/architecture.md)
-7. [Release evidence and current limitations](docs/releases.md)
+7. [Software releases and checksums](docs/releases.md)
 8. [Publish a reviewed source snapshot](docs/publishing.md)
+9. [Issuance and staking reward policy](docs/REWARDS-POLICY.md)
+10. [Transaction fee policy](docs/GAS-POLICY.md)
 
 ```sh
 node scripts/check-source.js
@@ -40,6 +43,10 @@ python3 -m unittest discover -s node -p 'test_*.py'
 node scripts/build.js prepare
 node scripts/build.js linux
 ```
+
+Validator registration is permissionless. Operators register on-chain and join
+the active set according to bonded stake; no team approval is required.
+See the [validator guide](docs/staking.md) for registration and delegation.
 
 Builds need Linux x86_64, Node.js 22+, Python 3.12+, Go 1.26.11,
 Protocol Buffers `protoc`, Git, tar and unzip/zip. They download verified
@@ -52,12 +59,6 @@ No private keys, funded wallets, database dumps, runtime directories or private
 application history belong in this repository. Consensus keys are generated on
 each destination node. Operator wallets stay on the operator's own device.
 Never send a mnemonic, password or private key in an issue.
-
-This publication is not an independent audit or a throughput benchmark.
-Windows runtime/password/recovery/signing acceptance remains unverified.
-Source compilation does not certify a binary for use on an existing mainnet
-validator. Releases must disclose exact source, dependency and binary hashes,
-test results and remaining limitations.
 
 See [SECURITY.md](SECURITY.md) before reporting a vulnerability and
 [CONTRIBUTING.md](CONTRIBUTING.md) before proposing a protocol change.

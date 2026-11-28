@@ -17,8 +17,7 @@ free -h
 
 Monitor height progression, sync, peers, disk, memory, clock synchronization and
 validator signing participation. Keep an external alert path. A service process
-being active is not proof it is signing correctly. Public RPC availability is
-not a consensus audit.
+being active should be accompanied by block progress and validator signature checks.
 
 ## Reboot
 

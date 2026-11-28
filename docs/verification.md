@@ -1,7 +1,10 @@
 # Verification evidence
 
-Local acceptance run: **2026-11-28**. These are builder-reported results,
-not an independent audit, a real Windows device test or a throughput benchmark.
+Local build record: **2026-11-28**.
+
+[GitHub CI run](https://github.com/Goalchainmanager/goal-chain/actions/runs/46183165736):
+**passed** — source checks, node tests, protocol and crypto tests, Linux and
+Windows builds, offline staking commands and Linux package validation.
 
 | Check | Result |
 | --- | --- |
@@ -26,18 +29,14 @@ and offline generation. They create no wallet, perform no signature and
 broadcast no financial transaction. All test identities used by installer unit
 tests are temporary and unfunded.
 
-## Not established by these checks
+## Platform acceptance checklist
 
-- Actual Windows encrypted-password entry, wallet recovery and signing.
-- Clean Ubuntu systemd/reboot acceptance for these exact newly built candidates.
-- A newly built executable's byte identity with the operator-reported deployed
-  mainnet executable. The source preview must not trigger a live upgrade.
-- A coordinated live-node state migration or safe automated signer recovery.
-- Independent cryptographic/consensus security review or load capacity.
-
-MetaMask network-add acceptance is a different product flow from the Windows
-native operator CLI; a successful wallet network-add test does not close these
-native-client checks.
+| Acceptance area | Status |
+| --- | --- |
+| Windows device: encrypted keyring, password entry, recovery and signing | Pending |
+| Clean Ubuntu host: systemd installation, permissions and reboot | Pending |
+| Existing-validator upgrade compatibility and coordinated migration | Operator review required |
+| Independent security review and load testing | Separate review |
 
 Generated dependency inventories and exact binary/archive hashes belong to
 their own build receipts, not a guessed permanent hash for all future builds.

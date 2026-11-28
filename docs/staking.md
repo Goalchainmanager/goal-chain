@@ -1,5 +1,21 @@
 # Validators, delegation and rewards
 
+## Permissionless participation
+
+Anyone can register a validator on GOAL Chain. No team approval, application
+or founder allowlist is required. Install and synchronize a [full node](node.md),
+create an [operator wallet](wallet.md), fund it with GCM and submit the
+`create-validator` transaction below using your node's public consensus key.
+
+Validators enter the active set according to bonded stake, including
+self-delegation and delegations from other accounts. The launch maximum is
+100 active validators. When the set is full, a new validator needs enough
+bonded stake to rank within that set. Query current staking parameters before
+registering. Keep the node online and signing to participate in consensus.
+
+The `approved` field in a local node configuration records the operator's own
+configuration review. It is not an application to the GOAL team.
+
 Native staking uses Cosmos SDK transactions on `goal-716777-1`; the two public
 HTTPS EVM RPC endpoints do **not** implement the native transaction API.
 A synchronized full node alone does not earn validator rewards.

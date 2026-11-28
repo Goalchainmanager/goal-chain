@@ -60,12 +60,9 @@ Outputs:
   source, dependency inventory and collected dependency license texts.
 - `dist/`: preview installation archives and detached SHA256 text files.
 
-Builds deliberately remain **previews**. A Windows cross-build is not proof of
-working Windows password entry, recovery or signing. A Linux compile is not
-Ubuntu systemd/reboot acceptance. The public source fingerprint must match the
-build receipt. File hashes detect alteration relative to a trusted record;
-downloading an archive and its checksum from the same compromised location
-does not authenticate the publisher.
+Match the source fingerprint to the build receipt and verify package hashes
+against the release record. Platform acceptance records are in
+[verification.md](verification.md).
 
 ## Clean-room acceptance
 
@@ -73,10 +70,9 @@ The GitHub workflow uses a fresh Ubuntu runner, obtains the exact toolchain,
 checks the exported inventory, runs manager/protocol/crypto tests, and builds
 both platforms. The CLI check generates unsigned offline validator, delegation,
 undelegation and reward-withdrawal messages with public genesis test inputs.
-It neither creates a wallet nor signs/broadcasts anything. This is command-format
-acceptance, not a financial transaction or Windows device acceptance test.
+It uses offline transaction generation without signing or broadcasting.
 The workflow has read-only repository permissions and never publishes a
-release. A workflow file is **not** a claim that GitHub has already run it.
+release. Results are available in [GitHub Actions](https://github.com/Goalchainmanager/goal-chain/actions).
 
 The package check extracts the actual Linux archive, verifies its shipped file
 manifest and passes its generated release metadata, the committed genesis and
@@ -86,4 +82,3 @@ It does not install a service or start a node.
 
 For a release, retain its actual CI result URL, compiler version, dependency
 inventory, complete patched source, checksums and target-OS acceptance results.
-Do not label an artifact stable solely because CI compiled it.

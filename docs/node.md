@@ -2,18 +2,16 @@
 
 Supported installer target: **Ubuntu 24.04 LTS, Linux amd64, systemd**.
 Starting hardware guidance: 4 vCPU, 8 GB RAM, SSD with at least 200 GB available
-and room to grow, reliable connectivity and synchronized time. These are
-starting recommendations, not measured throughput/capacity guarantees.
+and room to grow, reliable connectivity and synchronized time.
 
 This guide joins the existing `goal-716777-1` mainnet. It does not initialize a
 new network, replace its genesis or turn a full node into a validator.
 
 ## 1. Obtain and check software
 
-Use a verified release from this repository's Releases page when one is
-published, or build locally using [build.md](build.md). A missing release is not
-permission to download an executable from an issue or chat. Compare its
-checksum with an independently trusted release record.
+Build locally using [build.md](build.md), or select a published package from
+the repository's [Releases page](https://github.com/Goalchainmanager/goal-chain/releases).
+Compare the package checksum with the release record before installation.
 
 ```sh
 sha256sum goal-node-linux-amd64-RELEASE.tar.gz
@@ -37,9 +35,8 @@ inbound TCP **26656** for peer traffic. Keep 26657 (CometBFT), 8545/8546 (EVM),
 1317 (SDK REST), and 9090 (gRPC) loopback-only. Never expose key management,
 unsafe RPC methods or an unauthenticated admin API.
 
-See `network/mainnet.json` for published founding peer addresses. Their presence
-in a file is not a perpetual availability guarantee. Public HTTPS RPC is for
-EVM requests, not CometBFT queries or encrypted wallet custody.
+See `network/mainnet.json` for bootstrap peer addresses. Public HTTPS RPC
+handles EVM requests; native operations use your node's private CometBFT RPC.
 
 ## 3. Verify genesis and prepare your host plan
 
@@ -55,8 +52,9 @@ Genesis-file hash and EVM block hash are different commitments.
 Copy `network/full-node.example.json` to a private working filename
 `network.json`. Replace the external address with **your** host's public
 `IP:26656`, and set `binarySha256` to the hash of the exact mainnet-compatible
-binary approved for your installation. Independently review these values, then
-set `approved` to `true`. The example is deliberately invalid until reviewed.
+binary selected for your installation. Review these values, then
+set `approved` to `true`. This is your local configuration confirmation,
+not team approval. Anyone can join as a full node.
 Its role must remain `full-node`; existing genesis has only the four founders'
 validator registration transactions.
 
@@ -67,8 +65,8 @@ sudo goal-node logs
 ```
 
 Activation validates software/genesis/network commitments and native policy.
-It starts the systemd service but **does not prove synchronization**. It does
-not modify the shared genesis or register your wallet as a validator.
+It starts the systemd service. Continue with the synchronization checks below.
+Register a validator separately using the staking guide.
 
 ## 4. Confirm synchronization
 
@@ -84,8 +82,7 @@ sudo systemctl is-active goal-node
 
 Confirm chain `goal-716777-1`, increasing height, `catching_up=false`, peers,
 and agreement with independently reached trusted peers at the **same height**.
-A full node normally has zero voting power. A running process or a single RPC
-answer is not proof of finality or validator participation.
+A full node has zero voting power until its validator enters the active set.
 
 See [staking.md](staking.md) for separate validator registration and
 [operations.md](operations.md) for maintenance and recovery.
