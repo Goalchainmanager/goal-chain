@@ -20,6 +20,7 @@ The source is pinned to Cosmos EVM v0.7.3, upstream commit
 
 - **Repository:** https://github.com/Goalchainmanager/goal-chain
 - **License:** Apache-2.0 for original GOAL contributions; upstream terms retained.
+- **Brand:** [Name and logo usage policy](TRADEMARKS.md).
 - **Builds and tests:** [GitHub Actions](https://github.com/Goalchainmanager/goal-chain/actions)
 - **Software:** [Releases](https://github.com/Goalchainmanager/goal-chain/releases)
 - **Build records:** [Verification](docs/verification.md)
