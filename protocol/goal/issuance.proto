@@ -1,0 +1,85 @@
+syntax = "proto3";
+package goal.issuance.v1;
+
+import "amino/amino.proto";
+import "cosmos/msg/v1/msg.proto";
+import "cosmos_proto/cosmos.proto";
+import "google/api/annotations.proto";
+
+option go_package = "github.com/cosmos/evm/evmd/goal";
+
+service Msg {
+  option (cosmos.msg.v1.service) = true;
+  rpc Mint(MsgMint) returns (MsgMintResponse);
+  rpc UpdateRewards(MsgUpdateRewards) returns (MsgUpdateRewardsResponse);
+}
+
+message MsgUpdateRewards {
+  option (cosmos.msg.v1.signer) = "authority";
+  option (amino.name) = "goal/MsgUpdateRewards";
+  string authority = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  bool enabled = 2;
+  uint32 annual_rate_ppm = 3;
+}
+message MsgUpdateRewardsResponse {}
+
+message MsgMint {
+  option (cosmos.msg.v1.signer) = "authority";
+  option (amino.name) = "goal/MsgMint";
+  string authority = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  string recipient = 2 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  // Integer base units (agcm); never a floating-point number.
+  string amount = 3;
+}
+message MsgMintResponse { string issued = 1; }
+service Query {
+  rpc Policy(QueryPolicyRequest) returns (QueryPolicyResponse) {
+    option (google.api.http).get = "/goal/issuance/v1/policy";
+  }
+}
+message QueryPolicyRequest {}
+message QueryPolicyResponse {
+  string authority = 1;
+  string denomination = 2;
+  string initial_supply = 3;
+  string maximum_issuance = 4;
+  string issued = 5;
+  string remaining = 6;
+  uint32 threshold = 7;
+  uint32 signers = 8;
+  string treasury = 9;
+  uint32 treasury_basis_points = 10;
+  string fees_collected = 11;
+  string treasury_transferred = 12;
+  string rewards_funded = 13;
+  bool automatic_rewards_enabled = 14;
+  uint32 annual_reward_rate_ppm = 15;
+  string automatic_rewards_issued = 16;
+  uint32 reward_max_interval_seconds = 17;
+  uint32 mint_basis_points = 18;
+  uint32 mint_cooldown_seconds = 19;
+  int64 last_mint_time_ns = 20;
+  int64 next_mint_time_ns = 21;
+  // Current 1% of remaining manual budgets; not spendable before next mint.
+  string maximum_mint_amount = 22;
+  bool mint_rights_accumulate = 23;
+  string reward_model = 35;
+  uint32 target_stake_reward_rate_ppm = 36;
+  string bonded_tokens = 37;
+  // Instantaneous annualized issuance, not a promised payout.
+  string annual_reward_amount = 38;
+  uint32 maximum_annual_reserve_rate_ppm = 39;
+  string team_budget = 24;
+  string game_mining_budget = 25;
+  string staking_budget = 26;
+  string team_issued = 27;
+  string game_mining_issued = 28;
+  string team_remaining = 29;
+  string game_mining_remaining = 30;
+  string staking_remaining = 31;
+  string manual_remaining = 32;
+  uint32 manual_team_basis_points = 33;
+  uint32 manual_game_mining_basis_points = 34;
+  // Exact mint shares use remaining category balances; basis points are display-only.
+  string manual_allocation_model = 40;
+}

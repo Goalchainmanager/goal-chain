@@ -1,0 +1,10 @@
+/build/
+/dist/
+__pycache__/
+*.pyc
+.env
+.env.*
+keyring*/
+node_key.json
+priv_validator_key.json
+priv_validator_state.json

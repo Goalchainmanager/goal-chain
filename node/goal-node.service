@@ -1,0 +1,31 @@
+[Unit]
+Description=GOAL Chain PoS node
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/etc/goal-node/network.json
+
+[Service]
+Type=simple
+User=goalnode
+Group=goalnode
+WorkingDirectory=/var/lib/goal-node
+Environment=HOME=/var/lib/goal-node
+Environment=GOMAXPROCS=4
+ExecStart=/usr/bin/python3 -B /opt/goal-node/node.py run
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=120
+LimitNOFILE=65536
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/goal-node
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target

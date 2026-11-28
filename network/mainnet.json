@@ -1,0 +1,39 @@
+{
+  "name": "GOAL Chain",
+  "chainId": 716777,
+  "cosmosChainId": "goal-716777-1",
+  "symbol": "GCM",
+  "decimals": 18,
+  "denomination": "agcm",
+  "rpcUrls": [
+    "https://rpc.goalmanager.io",
+    "https://rpc2.goalmanager.io"
+  ],
+  "genesisSha256": "745545081ba04c28012b920b0ee9436d2263073e6d9eb9ab5dae178ab752540b",
+  "treasurySdkAddress": "cosmos1dlpkgsp637lhmtg3tqq3jkvrly6zupfkmnd944",
+  "firstEvmBlockHash": "0xdb1bbb9c95c822a2ecb8714a8ee39f7cd3d06dd1125876cdf93235717486f536",
+  "reportedDeployedBinarySha256": "1c67d71423771e14291f2d99db0b56a8a27b4890195b9bf19aab826f52913e80",
+  "evidence": "Genesis bound to reviewed launch file; founding identities and deployed binary reported by operators. Not a live validator API.",
+  "peers": [
+    {
+      "name": "GOAL Atlas",
+      "nodeId": "53650aeb2a728e876bfaeae4def7b87c715fb41f",
+      "address": "194.110.169.5:26656"
+    },
+    {
+      "name": "GOAL Titan",
+      "nodeId": "0d490321deb3575982efc0473841a945ab5635d0",
+      "address": "62.83.85.152:26656"
+    },
+    {
+      "name": "GOAL Nova",
+      "nodeId": "6e21a9d22f2e28dd6a98a51891993b60c1fd6ed4",
+      "address": "191.96.1.190:26656"
+    },
+    {
+      "name": "GOAL Orion",
+      "nodeId": "c245a87f70b3df5227fe434a0d58db19cc9e0b2d",
+      "address": "159.195.238.148:26656"
+    }
+  ]
+}

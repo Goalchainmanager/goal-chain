@@ -1,0 +1,16 @@
+{
+  "approved": false,
+  "role": "full-node",
+  "chainId": "goal-716777-1",
+  "evmChainId": 716777,
+  "binarySha256": "REPLACE_WITH_APPROVED_MAINNET_COMPATIBLE_BINARY_SHA256",
+  "genesisSha256": "745545081ba04c28012b920b0ee9436d2263073e6d9eb9ab5dae178ab752540b",
+  "minimumGasPriceAgcm": "1000000000",
+  "externalAddress": "YOUR_PUBLIC_IP:26656",
+  "peers": [
+    "53650aeb2a728e876bfaeae4def7b87c715fb41f@194.110.169.5:26656",
+    "0d490321deb3575982efc0473841a945ab5635d0@62.83.85.152:26656",
+    "6e21a9d22f2e28dd6a98a51891993b60c1fd6ed4@191.96.1.190:26656",
+    "c245a87f70b3df5227fe434a0d58db19cc9e0b2d@159.195.238.148:26656"
+  ]
+}

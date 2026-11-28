@@ -1,0 +1,14 @@
+{
+  "name": "goal-chain-node-source",
+  "version": "0.1.0-source-preview",
+  "private": true,
+  "description": "Standalone GOAL Chain node sources and operator guides",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node scripts/check-source.js",
+    "prepare": "node scripts/build.js prepare"
+  }
+}

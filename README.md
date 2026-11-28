@@ -1,2 +1,63 @@
-# goal-chain
-GOAL Chain node protocol sources, reproducible build instructions, Linux installer and operator guides. Cosmos EVM / CometBFT.
+# GOAL Chain node
+
+Source distribution for the GOAL Chain Cosmos EVM application, Linux node
+manager and Windows command-line operator client. This is **not** the explorer,
+mining application or a hosted wallet.
+
+| Mainnet | Value |
+| --- | --- |
+| Cosmos chain ID | `goal-716777-1` |
+| EVM chain ID | `716777` (`0xaefe9`) |
+| Native currency | GCM, 18 decimals; base denomination `agcm` |
+| Public EVM RPC | https://rpc.goalmanager.io |
+| Alternate EVM RPC | https://rpc2.goalmanager.io |
+| Genesis SHA256 | `745545081ba04c28012b920b0ee9436d2263073e6d9eb9ab5dae178ab752540b` |
+
+The source is pinned to Cosmos EVM v0.7.3, upstream commit
+`c3ae9067a7eadcdea55a5192226916deb44c71c4`. See
+[UPSTREAM.json](UPSTREAM.json), [changes](docs/architecture.md) and
+[third-party notices](THIRD_PARTY_NOTICES.md).
+
+- **Repository:** https://github.com/Goalchainmanager/goal-chain
+- **License:** Apache-2.0 for original GOAL contributions; upstream terms retained.
+- **Release channel:** source preview, not an approved stable binary distribution.
+See [verification evidence](docs/verification.md) for what was actually tested.
+
+## Start here
+
+1. [Build and verify from source](docs/build.md)
+2. [Install and synchronize a Linux full node](docs/node.md)
+3. [Create and protect an operator wallet](docs/wallet.md)
+4. [Become a validator, delegate and withdraw rewards](docs/staking.md)
+5. [Maintain and recover a node safely](docs/operations.md)
+6. [Architecture, monetary policy and authority](docs/architecture.md)
+7. [Release evidence and current limitations](docs/releases.md)
+8. [Publish a reviewed source snapshot](docs/publishing.md)
+
+```sh
+node scripts/check-source.js
+python3 -m unittest discover -s node -p 'test_*.py'
+node scripts/build.js prepare
+node scripts/build.js linux
+```
+
+Builds need Linux x86_64, Node.js 22+, Python 3.12+, Go 1.26.11,
+Protocol Buffers `protoc`, Git, tar and unzip/zip. They download verified
+upstream sources and Go dependencies. They **do not connect to mainnet, create
+wallets or start a validator**. See the build guide for prerequisites.
+
+## Security and scope
+
+No private keys, funded wallets, database dumps, runtime directories or private
+application history belong in this repository. Consensus keys are generated on
+each destination node. Operator wallets stay on the operator's own device.
+Never send a mnemonic, password or private key in an issue.
+
+This publication is not an independent audit or a throughput benchmark.
+Windows runtime/password/recovery/signing acceptance remains unverified.
+Source compilation does not certify a binary for use on an existing mainnet
+validator. Releases must disclose exact source, dependency and binary hashes,
+test results and remaining limitations.
+
+See [SECURITY.md](SECURITY.md) before reporting a vulnerability and
+[CONTRIBUTING.md](CONTRIBUTING.md) before proposing a protocol change.

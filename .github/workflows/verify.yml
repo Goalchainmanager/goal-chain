@@ -1,0 +1,36 @@
+name: Verify public node source
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  source-and-linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.11'
+          cache: false
+      - run: sudo apt-get update && sudo apt-get install -y protobuf-compiler file zip
+      - run: node scripts/check-source.js
+      - run: python3 -m unittest discover -s node -p 'test_*.py'
+      - run: node scripts/build.js prepare
+      - run: node scripts/build.js test
+      - run: node scripts/build.js linux
+      - run: python3 scripts/check-cli.py
+      - run: node scripts/package.js linux
+      - run: python3 scripts/check-package.py
+      - run: node scripts/build.js windows
+      - run: node scripts/package.js windows
+      - run: node scripts/build.js source-archive
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-builds-not-stable
+          path: dist/*
+          retention-days: 7

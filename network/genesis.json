@@ -1,0 +1,720 @@
+{
+  "app_name": "<appd>",
+  "app_version": "",
+  "genesis_time": "2026-11-25T16:11:09.554Z",
+  "chain_id": "goal-716777-1",
+  "initial_height": "1",
+  "app_hash": null,
+  "app_state": {
+    "07-tendermint": null,
+    "auth": {
+      "params": {
+        "max_memo_characters": "256",
+        "tx_sig_limit": "7",
+        "tx_size_cost_per_byte": "10",
+        "sig_verify_cost_ed25519": "590",
+        "sig_verify_cost_secp256k1": "1000"
+      },
+      "accounts": [
+        {
+          "@type": "/cosmos.auth.v1beta1.BaseAccount",
+          "address": "cosmos1smc5ezmtydg88fcey3edvhjuvqkc204c0rcc3r",
+          "pub_key": {
+            "@type": "/cosmos.evm.crypto.v1.ethsecp256k1.PubKey",
+            "key": "AqsZQ9EQklHwivcG8QFKX2HxdgLbWeDue/orWymXwjMx"
+          },
+          "account_number": "0",
+          "sequence": "0"
+        },
+        {
+          "@type": "/cosmos.auth.v1beta1.BaseAccount",
+          "address": "cosmos1hdwpj6zy95emt4mfal00c52fr2ylegqyva25mm",
+          "pub_key": {
+            "@type": "/cosmos.evm.crypto.v1.ethsecp256k1.PubKey",
+            "key": "ArUH7Nj5+oBsPiRzqTgpuKo2+6A8vtGpYL2RLb3deKbg"
+          },
+          "account_number": "0",
+          "sequence": "0"
+        },
+        {
+          "@type": "/cosmos.auth.v1beta1.BaseAccount",
+          "address": "cosmos10pl9qkaca4swhgw5mshs3zs430lga7dnng7f0r",
+          "pub_key": {
+            "@type": "/cosmos.evm.crypto.v1.ethsecp256k1.PubKey",
+            "key": "Ayju8xmpIRwzCKIQqB0UDfvw+GB2pdvN8sC/b2nxqhen"
+          },
+          "account_number": "0",
+          "sequence": "0"
+        },
+        {
+          "@type": "/cosmos.auth.v1beta1.BaseAccount",
+          "address": "cosmos14zpwvns8fnrufdc5s0fwcznrfmmdytzp39atrc",
+          "pub_key": {
+            "@type": "/cosmos.evm.crypto.v1.ethsecp256k1.PubKey",
+            "key": "ArKKCkE5K4yX7aYBKkRhLwd0JzQhv6fmMIYjO5ZArZdo"
+          },
+          "account_number": "0",
+          "sequence": "0"
+        },
+        {
+          "@type": "/cosmos.auth.v1beta1.BaseAccount",
+          "address": "cosmos18d23szu75ktmm04edmmvdquvt4ltdahev44fz3",
+          "pub_key": {
+            "@type": "/cosmos.crypto.multisig.LegacyAminoPubKey",
+            "threshold": 2,
+            "public_keys": [
+              {
+                "@type": "/cosmos.evm.crypto.v1.ethsecp256k1.PubKey",
+                "key": "Auzw3kKD4iX97Vp/v+1GyVao5JcyLYDhfUEomEV8OY4I"
+              },
+              {
+                "@type": "/cosmos.evm.crypto.v1.ethsecp256k1.PubKey",
+                "key": "A6pX9Kgq1WFb2B5Re8o3xiBJrDhhQceIXl2v0wSfDG4I"
+              },
+              {
+                "@type": "/cosmos.evm.crypto.v1.ethsecp256k1.PubKey",
+                "key": "Ak5N/pGuoG2sVAEKenxutKUgBR+Q6g+aIXkgiapR21ZN"
+              }
+            ]
+          },
+          "account_number": "0",
+          "sequence": "0"
+        },
+        {
+          "@type": "/cosmos.auth.v1beta1.BaseAccount",
+          "address": "cosmos1ahj8llp6c2zv4a5jrsp93ae79x5v8j0qexaxd4",
+          "pub_key": null,
+          "account_number": "0",
+          "sequence": "0"
+        }
+      ]
+    },
+    "authz": {
+      "authorization": []
+    },
+    "bank": {
+      "params": {
+        "send_enabled": [],
+        "default_send_enabled": true
+      },
+      "balances": [
+        {
+          "address": "cosmos1smc5ezmtydg88fcey3edvhjuvqkc204c0rcc3r",
+          "coins": [
+            {
+              "denom": "agcm",
+              "amount": "100100000000000000000000"
+            }
+          ]
+        },
+        {
+          "address": "cosmos1hdwpj6zy95emt4mfal00c52fr2ylegqyva25mm",
+          "coins": [
+            {
+              "denom": "agcm",
+              "amount": "100100000000000000000000"
+            }
+          ]
+        },
+        {
+          "address": "cosmos10pl9qkaca4swhgw5mshs3zs430lga7dnng7f0r",
+          "coins": [
+            {
+              "denom": "agcm",
+              "amount": "100100000000000000000000"
+            }
+          ]
+        },
+        {
+          "address": "cosmos14zpwvns8fnrufdc5s0fwcznrfmmdytzp39atrc",
+          "coins": [
+            {
+              "denom": "agcm",
+              "amount": "100100000000000000000000"
+            }
+          ]
+        },
+        {
+          "address": "cosmos18d23szu75ktmm04edmmvdquvt4ltdahev44fz3",
+          "coins": [
+            {
+              "denom": "agcm",
+              "amount": "100000000000000000000"
+            }
+          ]
+        },
+        {
+          "address": "cosmos1ahj8llp6c2zv4a5jrsp93ae79x5v8j0qexaxd4",
+          "coins": [
+            {
+              "denom": "agcm",
+              "amount": "899599500000000000000000000"
+            }
+          ]
+        }
+      ],
+      "supply": [
+        {
+          "denom": "agcm",
+          "amount": "900000000000000000000000000"
+        }
+      ],
+      "denom_metadata": [
+        {
+          "description": "Goal Chain Manager native currency",
+          "denom_units": [
+            {
+              "denom": "agcm",
+              "exponent": 0,
+              "aliases": []
+            },
+            {
+              "denom": "gcm",
+              "exponent": 18,
+              "aliases": []
+            }
+          ],
+          "base": "agcm",
+          "display": "gcm",
+          "name": "Goal Chain Manager",
+          "symbol": "GCM",
+          "uri": "",
+          "uri_hash": ""
+        }
+      ],
+      "send_enabled": []
+    },
+    "consensus": null,
+    "distribution": {
+      "params": {
+        "community_tax": "0.000000000000000000",
+        "base_proposer_reward": "0.000000000000000000",
+        "bonus_proposer_reward": "0.000000000000000000",
+        "withdraw_addr_enabled": true
+      },
+      "fee_pool": {
+        "community_pool": []
+      },
+      "delegator_withdraw_infos": [],
+      "previous_proposer": "",
+      "outstanding_rewards": [],
+      "validator_accumulated_commissions": [],
+      "validator_historical_rewards": [],
+      "validator_current_rewards": [],
+      "delegator_starting_infos": [],
+      "validator_slash_events": []
+    },
+    "erc20": {
+      "params": {
+        "enable_erc20": true,
+        "permissionless_registration": true
+      },
+      "token_pairs": [],
+      "allowances": [],
+      "native_precompiles": [],
+      "dynamic_precompiles": []
+    },
+    "evidence": {
+      "evidence": []
+    },
+    "evm": {
+      "accounts": [],
+      "params": {
+        "evm_denom": "agcm",
+        "extra_eips": [],
+        "evm_channels": [],
+        "access_control": {
+          "create": {
+            "access_type": "ACCESS_TYPE_PERMISSIONLESS",
+            "access_control_list": []
+          },
+          "call": {
+            "access_type": "ACCESS_TYPE_PERMISSIONLESS",
+            "access_control_list": []
+          }
+        },
+        "active_static_precompiles": [],
+        "history_serve_window": "8192",
+        "extended_denom_options": {
+          "extended_denom": "agcm"
+        }
+      },
+      "preinstalls": []
+    },
+    "feegrant": {
+      "allowances": []
+    },
+    "feemarket": {
+      "params": {
+        "no_base_fee": false,
+        "base_fee_change_denominator": 8,
+        "elasticity_multiplier": 2,
+        "enable_height": "0",
+        "base_fee": "1000000000",
+        "min_gas_price": "1000000000.000000000000000000",
+        "min_gas_multiplier": "0.500000000000000000"
+      },
+      "block_gas": "0"
+    },
+    "genutil": {
+      "gen_txs": [
+        {
+          "body": {
+            "messages": [
+              {
+                "@type": "/cosmos.staking.v1beta1.MsgCreateValidator",
+                "description": {
+                  "moniker": "GOAL Atlas",
+                  "identity": "",
+                  "website": "https://www.goalmanager.io",
+                  "security_contact": "",
+                  "details": ""
+                },
+                "commission": {
+                  "rate": "0.100000000000000000",
+                  "max_rate": "0.200000000000000000",
+                  "max_change_rate": "0.010000000000000000"
+                },
+                "min_self_delegation": "1000000000000000000",
+                "delegator_address": "",
+                "validator_address": "cosmosvaloper1smc5ezmtydg88fcey3edvhjuvqkc204c2hvdas",
+                "pubkey": {
+                  "@type": "/cosmos.crypto.ed25519.PubKey",
+                  "key": "DsUaxbBrRHbnN4lJBblXC+3raW65r4AL66HtCwnf0VM="
+                },
+                "value": {
+                  "denom": "agcm",
+                  "amount": "100000000000000000000000"
+                }
+              }
+            ],
+            "memo": "53650aeb2a728e876bfaeae4def7b87c715fb41f@194.110.169.5:26656",
+            "timeout_height": "0",
+            "unordered": false,
+            "timeout_timestamp": null,
+            "extension_options": [],
+            "non_critical_extension_options": []
+          },
+          "auth_info": {
+            "signer_infos": [
+              {
+                "public_key": {
+                  "@type": "/cosmos.evm.crypto.v1.ethsecp256k1.PubKey",
+                  "key": "AqsZQ9EQklHwivcG8QFKX2HxdgLbWeDue/orWymXwjMx"
+                },
+                "mode_info": {
+                  "single": {
+                    "mode": "SIGN_MODE_DIRECT"
+                  }
+                },
+                "sequence": "0"
+              }
+            ],
+            "fee": {
+              "amount": [
+                {
+                  "denom": "agcm",
+                  "amount": "900000000000000"
+                }
+              ],
+              "gas_limit": "900000",
+              "payer": "",
+              "granter": ""
+            },
+            "tip": null
+          },
+          "signatures": [
+            "wXXok/KYkuOTLKNJ+NEME83XZNuVBS8oH+90yfgcfQgKJ2/FP7ItomDiBDwCmbWVrwUgYcb4tsC9iWkXUvqjogE="
+          ]
+        },
+        {
+          "body": {
+            "messages": [
+              {
+                "@type": "/cosmos.staking.v1beta1.MsgCreateValidator",
+                "description": {
+                  "moniker": "GOAL Titan",
+                  "identity": "",
+                  "website": "https://www.goalmanager.io",
+                  "security_contact": "",
+                  "details": ""
+                },
+                "commission": {
+                  "rate": "0.100000000000000000",
+                  "max_rate": "0.200000000000000000",
+                  "max_change_rate": "0.010000000000000000"
+                },
+                "min_self_delegation": "1000000000000000000",
+                "delegator_address": "",
+                "validator_address": "cosmosvaloper1hdwpj6zy95emt4mfal00c52fr2ylegqyff7phg",
+                "pubkey": {
+                  "@type": "/cosmos.crypto.ed25519.PubKey",
+                  "key": "A5tBM7zZo3BNyIHYxD576mGi9RwofiYrlOw3KV+pRcw="
+                },
+                "value": {
+                  "denom": "agcm",
+                  "amount": "100000000000000000000000"
+                }
+              }
+            ],
+            "memo": "0d490321deb3575982efc0473841a945ab5635d0@62.83.85.152:26656",
+            "timeout_height": "0",
+            "unordered": false,
+            "timeout_timestamp": null,
+            "extension_options": [],
+            "non_critical_extension_options": []
+          },
+          "auth_info": {
+            "signer_infos": [
+              {
+                "public_key": {
+                  "@type": "/cosmos.evm.crypto.v1.ethsecp256k1.PubKey",
+                  "key": "ArUH7Nj5+oBsPiRzqTgpuKo2+6A8vtGpYL2RLb3deKbg"
+                },
+                "mode_info": {
+                  "single": {
+                    "mode": "SIGN_MODE_DIRECT"
+                  }
+                },
+                "sequence": "0"
+              }
+            ],
+            "fee": {
+              "amount": [
+                {
+                  "denom": "agcm",
+                  "amount": "900000000000000"
+                }
+              ],
+              "gas_limit": "900000",
+              "payer": "",
+              "granter": ""
+            },
+            "tip": null
+          },
+          "signatures": [
+            "K6K16l5Av6poqRHarpAtvkBE3Ctl/SPAmLaw/5B9VlJywVJpiGY6+8hhYwU3p1nvit6ShER5zp4uJpNYjBCXCQA="
+          ]
+        },
+        {
+          "body": {
+            "messages": [
+              {
+                "@type": "/cosmos.staking.v1beta1.MsgCreateValidator",
+                "description": {
+                  "moniker": "GOAL Nova",
+                  "identity": "",
+                  "website": "https://www.goalmanager.io",
+                  "security_contact": "",
+                  "details": ""
+                },
+                "commission": {
+                  "rate": "0.100000000000000000",
+                  "max_rate": "0.200000000000000000",
+                  "max_change_rate": "0.010000000000000000"
+                },
+                "min_self_delegation": "1000000000000000000",
+                "delegator_address": "",
+                "validator_address": "cosmosvaloper10pl9qkaca4swhgw5mshs3zs430lga7dnku2urs",
+                "pubkey": {
+                  "@type": "/cosmos.crypto.ed25519.PubKey",
+                  "key": "Jh5NEyDwlVmCxkhrYaevUvc5Tjui2g8D5v62uqJdrIM="
+                },
+                "value": {
+                  "denom": "agcm",
+                  "amount": "100000000000000000000000"
+                }
+              }
+            ],
+            "memo": "6e21a9d22f2e28dd6a98a51891993b60c1fd6ed4@191.96.1.190:26656",
+            "timeout_height": "0",
+            "unordered": false,
+            "timeout_timestamp": null,
+            "extension_options": [],
+            "non_critical_extension_options": []
+          },
+          "auth_info": {
+            "signer_infos": [
+              {
+                "public_key": {
+                  "@type": "/cosmos.evm.crypto.v1.ethsecp256k1.PubKey",
+                  "key": "Ayju8xmpIRwzCKIQqB0UDfvw+GB2pdvN8sC/b2nxqhen"
+                },
+                "mode_info": {
+                  "single": {
+                    "mode": "SIGN_MODE_DIRECT"
+                  }
+                },
+                "sequence": "0"
+              }
+            ],
+            "fee": {
+              "amount": [
+                {
+                  "denom": "agcm",
+                  "amount": "900000000000000"
+                }
+              ],
+              "gas_limit": "900000",
+              "payer": "",
+              "granter": ""
+            },
+            "tip": null
+          },
+          "signatures": [
+            "I/fDWNmoIrcSKn9tLtNaxZfgD9k4KzVy5L81ipEGmOpzW49dtFHtCC5N4LlSadNCXkddML/O7I5pkC5u7u2zlAA="
+          ]
+        },
+        {
+          "body": {
+            "messages": [
+              {
+                "@type": "/cosmos.staking.v1beta1.MsgCreateValidator",
+                "description": {
+                  "moniker": "GOAL Orion",
+                  "identity": "",
+                  "website": "https://www.goalmanager.io",
+                  "security_contact": "",
+                  "details": ""
+                },
+                "commission": {
+                  "rate": "0.100000000000000000",
+                  "max_rate": "0.200000000000000000",
+                  "max_change_rate": "0.010000000000000000"
+                },
+                "min_self_delegation": "1000000000000000000",
+                "delegator_address": "",
+                "validator_address": "cosmosvaloper14zpwvns8fnrufdc5s0fwcznrfmmdytzp53f70t",
+                "pubkey": {
+                  "@type": "/cosmos.crypto.ed25519.PubKey",
+                  "key": "3rIYzGCHyoWxpAp/6Q/oatBdQoRYXIqZkDLvl1FGHbQ="
+                },
+                "value": {
+                  "denom": "agcm",
+                  "amount": "100000000000000000000000"
+                }
+              }
+            ],
+            "memo": "c245a87f70b3df5227fe434a0d58db19cc9e0b2d@159.195.238.148:26656",
+            "timeout_height": "0",
+            "unordered": false,
+            "timeout_timestamp": null,
+            "extension_options": [],
+            "non_critical_extension_options": []
+          },
+          "auth_info": {
+            "signer_infos": [
+              {
+                "public_key": {
+                  "@type": "/cosmos.evm.crypto.v1.ethsecp256k1.PubKey",
+                  "key": "ArKKCkE5K4yX7aYBKkRhLwd0JzQhv6fmMIYjO5ZArZdo"
+                },
+                "mode_info": {
+                  "single": {
+                    "mode": "SIGN_MODE_DIRECT"
+                  }
+                },
+                "sequence": "0"
+              }
+            ],
+            "fee": {
+              "amount": [
+                {
+                  "denom": "agcm",
+                  "amount": "900000000000000"
+                }
+              ],
+              "gas_limit": "900000",
+              "payer": "",
+              "granter": ""
+            },
+            "tip": null
+          },
+          "signatures": [
+            "Rrrrqd7ZHg4BETQJ4uTUPV6d4KF0+AzZUDjsggm2d+VxPMt6MoLCmIINp12gLKIJ+7mRw8ey7kd4NxWmuqQN9wA="
+          ]
+        }
+      ]
+    },
+    "goal_issuance": {
+      "authority": "cosmos18d23szu75ktmm04edmmvdquvt4ltdahev44fz3",
+      "issued": "900000000000000000000000000",
+      "treasury": "cosmos1dlpkgsp637lhmtg3tqq3jkvrly6zupfkmnd944",
+      "collected": "0",
+      "treasury_paid": "0",
+      "rewards_funded": "0",
+      "budgets": {
+        "team_issued": "360000000000000000000000000",
+        "game_issued": "540000000000000000000000000"
+      },
+      "rewards": {
+        "enabled": true,
+        "annual_rate_ppm": 50000,
+        "generated": "0",
+        "remainder": "0",
+        "last_time_ns": 0
+      }
+    },
+    "gov": {
+      "starting_proposal_id": "1",
+      "deposits": [],
+      "votes": [],
+      "proposals": [],
+      "deposit_params": null,
+      "voting_params": null,
+      "tally_params": null,
+      "params": {
+        "min_deposit": [
+          {
+            "denom": "agcm",
+            "amount": "10000000000000000000000"
+          }
+        ],
+        "max_deposit_period": "1209600s",
+        "voting_period": "604800s",
+        "quorum": "0.334000000000000000",
+        "threshold": "0.500000000000000000",
+        "veto_threshold": "0.334000000000000000",
+        "min_initial_deposit_ratio": "0.000000000000000000",
+        "proposal_cancel_ratio": "0.500000000000000000",
+        "proposal_cancel_dest": "",
+        "expedited_voting_period": "172800s",
+        "expedited_threshold": "0.667000000000000000",
+        "expedited_min_deposit": [
+          {
+            "denom": "agcm",
+            "amount": "50000000000000000000000"
+          }
+        ],
+        "burn_vote_quorum": false,
+        "burn_proposal_deposit_prevote": false,
+        "burn_vote_veto": false,
+        "min_deposit_ratio": "0.010000000000000000"
+      },
+      "constitution": ""
+    },
+    "ibc": {
+      "client_genesis": {
+        "clients": [],
+        "clients_consensus": [],
+        "clients_metadata": [],
+        "params": {
+          "allowed_clients": [
+            "*"
+          ]
+        },
+        "create_localhost": false,
+        "next_client_sequence": "0"
+      },
+      "connection_genesis": {
+        "connections": [],
+        "client_connection_paths": [],
+        "next_connection_sequence": "0",
+        "params": {
+          "max_expected_time_per_block": "30000000000"
+        }
+      },
+      "channel_genesis": {
+        "channels": [],
+        "acknowledgements": [],
+        "commitments": [],
+        "receipts": [],
+        "send_sequences": [],
+        "recv_sequences": [],
+        "ack_sequences": [],
+        "next_channel_sequence": "0"
+      },
+      "client_v2_genesis": {
+        "counterparty_infos": []
+      },
+      "channel_v2_genesis": {
+        "acknowledgements": [],
+        "commitments": [],
+        "receipts": [],
+        "async_packets": [],
+        "send_sequences": []
+      }
+    },
+    "mint": {
+      "minter": {
+        "inflation": "0.000000000000000000",
+        "annual_provisions": "0.000000000000000000"
+      },
+      "params": {
+        "mint_denom": "agcm",
+        "inflation_rate_change": "0.000000000000000000",
+        "inflation_max": "0.000000000000000000",
+        "inflation_min": "0.000000000000000000",
+        "goal_bonded": "0.670000000000000000",
+        "blocks_per_year": "6311520",
+        "max_supply": "0"
+      }
+    },
+    "slashing": {
+      "params": {
+        "signed_blocks_window": "10000",
+        "min_signed_per_window": "0.950000000000000000",
+        "downtime_jail_duration": "600s",
+        "slash_fraction_double_sign": "0.050000000000000000",
+        "slash_fraction_downtime": "0.000100000000000000"
+      },
+      "signing_infos": [],
+      "missed_blocks": []
+    },
+    "staking": {
+      "params": {
+        "unbonding_time": "1814400s",
+        "max_validators": 100,
+        "max_entries": 7,
+        "historical_entries": 10000,
+        "bond_denom": "agcm",
+        "min_commission_rate": "0.050000000000000000"
+      },
+      "last_total_power": "0",
+      "last_validator_powers": [],
+      "validators": [],
+      "delegations": [],
+      "unbonding_delegations": [],
+      "redelegations": [],
+      "exported": false
+    },
+    "transfer": {
+      "port_id": "transfer",
+      "denoms": [],
+      "params": {
+        "send_enabled": true,
+        "receive_enabled": true
+      },
+      "total_escrowed": []
+    },
+    "upgrade": {},
+    "vesting": {}
+  },
+  "consensus": {
+    "params": {
+      "block": {
+        "max_bytes": "22020096",
+        "max_gas": "10000000"
+      },
+      "evidence": {
+        "max_age_num_blocks": "100000",
+        "max_age_duration": "172800000000000",
+        "max_bytes": "1048576"
+      },
+      "validator": {
+        "pub_key_types": [
+          "ed25519"
+        ]
+      },
+      "version": {
+        "app": "0"
+      },
+      "abci": {
+        "vote_extensions_enable_height": "0"
+      },
+      "authority": {
+        "authority": ""
+      }
+    }
+  }
+}
