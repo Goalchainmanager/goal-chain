@@ -1,6 +1,6 @@
 # GOAL Chain node
 
-GOAL Chain is an EVM-compatible proof-of-stake blockchain built on Cosmos EVM.
+GOAL Chain mainnet is an EVM-compatible proof-of-stake blockchain built on Cosmos EVM.
 This repository contains the protocol source overlay, reproducible build
 tooling, Linux node manager and Windows command-line operator client.
 
@@ -51,8 +51,9 @@ See the [validator guide](docs/staking.md) for registration and delegation.
 
 Builds need Linux x86_64, Node.js 22+, Python 3.12+, Go 1.26.11,
 Protocol Buffers `protoc`, Git, tar and unzip/zip. They download verified
-upstream sources and Go dependencies. They **do not connect to mainnet, create
-wallets or start a validator**. See the build guide for prerequisites.
+upstream sources and Go dependencies to produce platform packages. Node
+synchronization and wallet creation are separate steps covered in the operator
+guides. See the build guide for prerequisites.
 
 ## Security and scope
 

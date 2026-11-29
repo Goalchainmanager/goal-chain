@@ -1,21 +1,20 @@
 # GCM fee policy and scoped 2-of-3 administration
 
-This is a mainnet **draft**, not a launch approval. The initial values live in
-`mainnet-intent.json`. Real issuance signers, initial allocations and production
-chain IDs are still required. Existing development ledgers and installed VPS
-identities must not be reset to apply this draft.
+GOAL Chain mainnet uses EIP-1559 transaction pricing and a native 2-of-3
+authority for bounded fee-policy updates. The network identifiers are
+`goal-716777-1` (Cosmos) and `716777` (EVM). Genesis settings are recorded in
+`network/genesis.json`; query the network for current parameter values.
 
 ## Starting values
 
 - Upstream EIP-1559 enabled from genesis, elasticity 2: target half a block.
 - Initial base fee and network minimum: **1 Gwei**, or 1,000,000,000 agcm/gas.
-- Initial block gas budget: **10,000,000**, subject to pre-launch load validation;
-  this is not a throughput guarantee for the purchased VPSs.
+- Initial block gas budget: **10,000,000**.
 - Default base-fee change denominator: 8 (up to approximately 12.5% per full
   block under the starting target). Prices rise/fall automatically with load.
 - Minimum charged-gas multiplier: 0.5, preserving upstream gas accounting.
 - 1 GCM = 10^18 agcm. A 21,000-gas example at 1 Gwei costs 0.000021 GCM before
-  any tip. This is **not** a USD quote or a fixed future fee.
+  any tip. Actual fees follow the current base fee, priority fee and gas used.
 - The dynamic base fee has no fixed monetary ceiling. The guard bounds manually
   configured prices, not the congestion-generated base fee.
 
@@ -26,15 +25,14 @@ not grant permission to alter the consensus fee-market parameters.
 
 ## Where fees go
 
-Keep the existing native settlement/refund handling: 20% to the approved fee
+Fees follow native settlement and refund accounting: 20% to the fee
 treasury, 80% into SDK validator/delegator distribution. Fee routing itself
 does not issue GCM. Separately capped automatic PoS rewards are described in
-[REWARDS-POLICY.md](REWARDS-POLICY.md). No extra community-tax share or fixed
-validator income is promised. Rewards may
-need a native withdrawal before they are spendable in an EVM wallet.
+[REWARDS-POLICY.md](REWARDS-POLICY.md). Validator and delegator rewards use
+native distribution accounting and are withdrawn with a signed native transaction.
 
-The genesis allocation recipients and fee treasury are user-supplied public
-addresses. A fee-treasury address is not automatically entitled to genesis
+The genesis allocation recipients and fee treasury are recorded in
+`network/genesis.json`. A fee-treasury address is not automatically entitled to genesis
 GCM, nor does it obtain mint or fee-parameter authority.
 
 ## What the three signers can change
@@ -46,8 +44,7 @@ the SDK's global consensus-authority override is not used.
 Both signatures approve the complete fee-market message. A direct authenticated
 transaction, correct authority account and 2-of-3 key structure are required.
 Authz/governance wrapper execution cannot replace direct threshold approval.
-SDK ante verifies actual signatures, account number and sequence; the application
-guard does not invent another signing scheme.
+SDK ante verifies signatures, account number and sequence.
 
 Even an authorized update must retain:
 
@@ -59,8 +56,7 @@ Even an authorized update must retain:
 This grants only fee-market parameter administration. Consensus block capacity,
 upgrades and other modules retain their separate governance rules; they are
 not silently assigned to the three issuance signers. Genesis starts with no
-broad consensus-authority override. A validator software fork can change chain
-rules; this document does not claim immutability against a network fork.
+broad consensus-authority override.
 
 ## Operator workflow
 
@@ -72,8 +68,8 @@ rules; this document does not claim immutability against a network fork.
 3. Each signer inspects the exact proposal and signs locally using the SDK
    multisig/offline flow. Never send recovery material to the explorer or VPS.
 4. Combine two valid signatures and broadcast the exact signed transaction.
-5. Check inclusion/code and query live params. A prepared file or broadcast hash
-   alone is not proof that the update executed.
+5. Confirm transaction inclusion with result code 0, then query the updated
+   fee-market parameters.
 
 The parameter file contains the object itself, not a surrounding `params`
 response envelope. For example, the initial policy is:
@@ -92,22 +88,17 @@ response envelope. For example, the initial policy is:
 
 SDK query output may omit zero/default values. Supply all seven fields
 explicitly in the proposed file; do not assume a missing field authorizes a new
-value. The example is not an instruction to overwrite a later live policy.
+value. Compare the example with the current on-chain policy before preparing
+an update.
 
-Do not run the example without the required transaction flags. No real
-production signers are currently configured. Existing Windows clients need the
-updated, verified build before the new helper command is available; key creation
-and recovery backups must remain untouched.
+Use the mainnet chain ID, authority account, sequence and fee when preparing
+transactions. Each signer signs locally; combine the required signatures before
+broadcasting. Preserve operator keyrings and recovery backups during client updates.
 
-## Verification without changing the preserved development network
+## Build and operational checks
 
-`npm run pos:gas:integration` uses a separate disposable chain:
-`goal-pos-gas-test-21992`, runtime `pos-gas-policy-test`, local ports 34000–34046
-and the new portable binary. Its fake local signing accounts never become
-mainnet signers. It checks one/two signatures, rejected invalid policies,
-unrelated owner authority, replay, normal native issuance and real EVM fee
-settlement with unchanged 80/20 accounting.
-
-Run the Go unit tests during the portable build, JS tests and Python node tests
-as well. The installed VPSs and published preview packages are not automatically
-updated merely by editing this policy or building a binary.
+Follow the [build guide](build.md) for source verification, protocol checks
+and platform packages. Run financial transaction tests on an isolated network
+with unfunded test identities. Mainnet fee-policy updates use the authorized
+multisig workflow above; node software updates follow the
+[operations guide](operations.md).

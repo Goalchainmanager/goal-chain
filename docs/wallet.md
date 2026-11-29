@@ -19,10 +19,10 @@ local release manifest, opens public CLI help and leaves a **Command Prompt**
 window with `GOAL_BIN` and `GOAL_HOME` configured. The manifest itself must come
 from a trusted release. No WSL or administrator account is required.
 
-**Windows target-device acceptance is not complete.** Before funding anything,
-test startup, concealed password input, wrong-password rejection, reopening,
-recovery and signing using a disposable account on a disposable network.
-Do not use mainnet funds to test the program.
+Before funding an operator wallet, complete the
+[platform checklist](verification.md#platform-acceptance-checklist) on your
+own device using an unfunded account. Check password entry, recovery and signing
+without exposing an existing wallet or its funds.
 
 In that Command Prompt window:
 

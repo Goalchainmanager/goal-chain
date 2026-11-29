@@ -132,5 +132,5 @@ the node's native transaction index; EVM explorer history is not its substitute.
 
 Downtime can jail and slash; double signing can permanently tombstone a
 consensus key. Never clone an active validator key. See the operations guide.
-Rewards are variable, subject to commission and policy, and are not guaranteed
-APR or a promise to cover server costs.
+Delegator rewards depend on bonded stake, validator commission, signing
+participation and the current protocol issuance limits.

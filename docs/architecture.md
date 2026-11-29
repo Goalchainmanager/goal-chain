@@ -14,9 +14,8 @@ inflation function. It also replaces direct cgo-only signature calls with the
 existing public go-ethereum crypto APIs for portable builds; it does not invent
 a new signature scheme.
 
-EVM access is permissionless in the published genesis, including contract
-creation. ERC-721/1155 behavior is implemented by deployed contracts, not a
-claim that every arbitrary contract is safe or all wallets support its UI.
+EVM access is permissionless, including contract creation. ERC-20 tokens and
+ERC-721/1155 collections run as deployed EVM contracts; GCM is the native coin.
 
 ## Supply and budgets
 
@@ -31,8 +30,8 @@ agcm per GCM).
 | **Total** | **18,000,000,000** | **900,000,000** |
 
 Genesis counts against the lifetime cap. Burning does not restore issuance
-capacity. Budget categories are issuance accounting, not vesting locks, proof of
-downstream spending or automatic application-miner payouts.
+capacity. Budget categories account for issuance; they do not impose vesting
+locks or perform automatic application-miner payouts.
 
 ### Manual issuance
 
@@ -49,8 +48,8 @@ Gross annualized target is the lower of **10% of actively bonded tokens** and
 **5% of remaining staking reserve**. Issuance is time-proportional with integer
 rounding and bounded elapsed intervals. Zero bonded stake produces no new
 rewards. Reserve depletion, staking participation, validator commission and
-distribution rules affect actual receipts; this is not a fixed/net APR or a
-guarantee to pay server bills.
+distribution rules determine delegator receipts. The Explorer calculates
+commission-adjusted estimated APR from the current on-chain issuance policy.
 
 ### Fees and authority
 
@@ -61,13 +60,11 @@ require the native threshold authority and protocol bounds. The authority is
 not a general administrator of every SDK module. An allocation recipient is
 not automatically an issuance signer.
 
-SDK governance/staking permissions remain distinct. Ordinary messages cannot
-increase immutable budget caps, but no document can promise immutability
-against a deliberately adopted incompatible software fork.
+SDK governance and staking permissions remain distinct. Ordinary transactions
+cannot increase the protocol's immutable issuance budgets.
 
 Full policy detail: [reward and issuance policy](REWARDS-POLICY.md) and
-[gas policy](GAS-POLICY.md). Some historical test-profile notes in those
-technical references are not deployment instructions.
+[gas policy](GAS-POLICY.md).
 
 ## Consensus and participation
 

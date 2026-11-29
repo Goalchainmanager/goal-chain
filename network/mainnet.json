@@ -13,7 +13,7 @@
   "treasurySdkAddress": "cosmos1dlpkgsp637lhmtg3tqq3jkvrly6zupfkmnd944",
   "firstEvmBlockHash": "0xdb1bbb9c95c822a2ecb8714a8ee39f7cd3d06dd1125876cdf93235717486f536",
   "reportedDeployedBinarySha256": "1c67d71423771e14291f2d99db0b56a8a27b4890195b9bf19aab826f52913e80",
-  "evidence": "Genesis bound to reviewed launch file; founding identities and deployed binary reported by operators. Not a live validator API.",
+  "evidence": "Mainnet genesis and bootstrap peer configuration.",
   "peers": [
     {
       "name": "GOAL Atlas",

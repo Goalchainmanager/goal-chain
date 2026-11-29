@@ -37,7 +37,8 @@ cache's source. Only generated `build/cosmos-evm` is replaced on a repeated run.
 The **complete materialized application source**, including upstream LICENSE,
 go.mod and go.sum files, is then in `build/cosmos-evm`. Do not distribute a binary
 without making this corresponding source and the build recipe available.
-The repository's small overlay is not a claim to have authored the upstream.
+GOAL's protocol changes are maintained as an overlay on the pinned upstream
+source, with its original licensing and attribution retained.
 
 The integration changes are in `protocol/apply.js` and `protocol/goal/`.
 The upstream dependency override is `golang.org/x/crypto v0.50.0 → v0.58.0`.
@@ -58,7 +59,7 @@ Outputs:
   modules. The notice inventory distinguishes those from used dependencies.
 - `dist/goal-chain-complete-source-preview.tar.gz`: complete patched Cosmos EVM
   source, dependency inventory and collected dependency license texts.
-- `dist/`: preview installation archives and detached SHA256 text files.
+- `dist/`: platform installation archives and detached SHA256 text files.
 
 Match the source fingerprint to the build receipt and verify package hashes
 against the release record. Platform acceptance records are in

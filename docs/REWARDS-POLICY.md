@@ -1,7 +1,9 @@
 # Goal Chain scheduled issuance and capped PoS rewards
 
-Status: implementation and isolated development verification, **not an approved
-mainnet genesis or a live reward offer**.
+Native issuance and staking reward policy for GOAL Chain mainnet:
+`goal-716777-1`, EVM chain ID `716777`. The live policy is available through
+`goalchaind query goal policy` and the public read-only endpoint
+`https://rpc.goalmanager.io/explorer/staking/policy`.
 
 ## Shared lifetime cap
 
@@ -12,7 +14,6 @@ The native protocol limit is **18,000,000,000 GCM**, including:
 * scheduled direct native 2-of-3 issuance;
 * automatically generated validator/delegator rewards.
 
-There is no 4-billion founder allocation or full-supply premint.
 The lifetime counter is not reset by supply reductions. No normal transaction
 or reward-policy update can increase the cap.
 
@@ -29,9 +30,10 @@ Genesis bootstrap stake/gas of 400,500 GCM is included in the 360M team amount.
 The remaining initial distribution is 359,599,500 team plus 540M game/mining.
 This is an explicitly asymmetric genesis allocation for financing flexibility.
 The extra 180M is charged to the existing team cap, not added to it. Subsequent
-manual mints follow the exact remaining category proportions. Category counters alone do not create
-separate custody accounts, multisig control or vesting locks; the public genesis
-recipient still must be explicitly supplied before a new candidate is assembled.
+manual mints follow the exact remaining category proportions. Category counters
+record issuance allocations; custody and spending permissions are determined
+by the recipient accounts. Mainnet allocation recipients are recorded in
+`network/genesis.json`.
 When application mining ends, its shared category remains available for games.
 Category caps cannot be reassigned or raised by an ordinary policy transaction.
 Burns do not replenish any budget.
@@ -44,10 +46,10 @@ would strand 540M of game capacity when the team budget runs out. Using remainin
 balances avoids that mismatch; one exhausted category receives zero and the
 other can still use the normal manual limit. Less than one base unit of rounding
 per mint is assigned to games. Never calculate shares from rounded basis points.
-Both shares go to the signed recipient in one transfer, as before. Events and
-exported genesis retain the category accounting. This limits **production**;
-it is not a vesting contract, a spending lock or proof of downstream use.
-No extra team lock or automatic app-miner payout is introduced.
+Both shares go to the signed recipient in one transfer. Events and exported
+genesis retain category accounting. Budget counters limit issuance; recipient
+balances remain transferable under their accounts' signing rules. Application
+mining payouts are separate transfers.
 
 ## Authorized issuance: 1% and 30 full days
 
@@ -98,9 +100,8 @@ to mint before the published next time**. Both CLI and REST queries expose
 the same on-chain policy. No existing management transaction can change the
 1% ceiling, the 30-day cooldown, or clear its clock.
 
-This is a new-genesis protocol version. Existing development ledgers and VPS
-identities are preserved; do not replace a running historical executable or
-reuse an older candidate genesis as an implicit migration.
+Nodes synchronize with the committed mainnet genesis. Preserve each node's
+identity, ledger and anti-double-signing state during maintenance and upgrades.
 
 ## Automatic production
 
@@ -108,13 +109,9 @@ Rewards depend on the **actual bonded token total** reported by the SDK staking
 keeper, not on a fixed payout for every node or the number of node processes.
 The gross stake target is **10% per 365-day year**, limited by **5% per year of
 the remaining automatic-staking budget**. The two rates have different bases.
-Neither promises a net delegator APR, a fiat return, or a fixed annual payout.
-
-This is GCM's own bounded monetary policy, not a claim to implement Ethereum's
-square-root formula or Avalanche's duration-based staking formula. Those networks
-likewise account for actual stake; GCM additionally ring-fences its 3.6B budget.
-Reference designs: [Ethereum rewards](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/rewards-and-penalties/)
-and [Avalanche rewards](https://build.avax.network/docs/primary-network/validate/rewards-formula).
+Net delegator rewards also depend on validator commission, signing participation
+and distribution accounting. The staking issuance reserve has its own
+3.6-billion-GCM lifetime budget.
 
 Each block calculates, using integer base units and a preserved remainder:
 
@@ -143,8 +140,8 @@ the staking reserve nor bonded stake, so it does not increase these rewards.
 Bonding newly issued coins can increase the stake-dependent limit.
 In the worst-case reserve-limited continuous projection, about 22.3% of the
 staking budget remains after 30 years; stake-limited production can leave more.
-This is a projection, not a guaranteed payout.
-Finite base units mean perpetual strictly positive issuance is not promised.
+This projection assumes continuous reserve-limited issuance. Integer rounding
+and the remaining reserve determine the final base-unit issuance.
 
 The first block initializes the reward clock. Equal/backward timestamps do not
 earn rewards; at most **10 seconds** are credited per subsequent block. Time
@@ -168,7 +165,8 @@ allocation. Reward issuance has a separate cumulative query counter.
 `query goal policy` exposes `reward_model`, `bonded_tokens`,
 `target_stake_reward_rate_ppm`, `maximum_annual_reserve_rate_ppm` and
 `annual_reward_amount`. The last is the current instantaneous annualized scale
-in agcm (zero while paused), not a withdrawal balance or forecast guarantee.
+in agcm (zero while paused). Withdrawable rewards are queried separately through
+the native distribution module.
 The API retains `annual_reward_rate_ppm` as the configurable **reserve ceiling**,
 not the target stake APR. Older reserve-only binaries must not use this genesis.
 
@@ -196,18 +194,17 @@ and credited interval limit.
 
 ## Participation and bootstrap
 
-The initial active set is four validators. The intended maximum active set is
+The network launched with four validators. The genesis maximum active set is
 100, selected by bonded stake under SDK staking rules, not a founder allowlist.
 Full-node installations are not subject to this active-validator quota.
 Candidates outside the active set and ordinary full nodes do not earn validator
 rewards merely by running software. Delegations and validator commission affect
 the final reward recipient.
 
-No new unapproved minimum self-bond, commission, downtime or double-sign penalty
-values are introduced by this change. Mainnet staking/slashing parameters and
-bootstrap stake allocations still require explicit finalization. Never run the
-same consensus key on two active signers.
+Genesis staking parameters include a 5% minimum commission and a 21-day
+unbonding period. Query `staking params` and `slashing params` for current
+values. Validator registration is permissionless and does not require approval
+from the GOAL team.
 
-Existing development networks and installed VPS identities are not migrated or
-reset by this implementation. Old binaries do not implement these new rules.
-Mainnet needs a coordinated verified binary update and a shared approved genesis.
+Never run the same consensus key on two active signers. Follow the
+[operations guide](operations.md) for coordinated software updates and recovery.
