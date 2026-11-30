@@ -380,12 +380,7 @@ def upgrade_waiting(args):
                 require(identity(account=account) == public, "Post-upgrade public identity mismatch")
                 require(waiting_upgrade_state() == protected, "Node files changed during upgrade")
             except BaseException:
-                for name in names:
-                    atomic(APP / name, (backup / name).read_bytes(), 0o644 if name == "release.json" else 0o755)
-                raise
-        print(json.dumps({"name": load(HOME / "installed.json")["name"], **public,
-                          "binarySha256": sha(BIN), "previousSoftwareBackup": str(backup)}, indent=2))
-        print("UPGRADED_WAITING_FOR_GENESIS — identity preserved; service was not started.")
+            
 
 
 def activate(args):
