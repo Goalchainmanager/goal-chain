@@ -59,6 +59,7 @@
     "scripts/check-package.py": "43fea1dbb4bc7b16f597467b4c13a663b8ea4ed345e39dc3e0e2496857dbe965",
     "scripts/check-source.js": "3021b204548ba6409646aa053ed1e15a4045a156581b10244a77185dec5164f6",
     "scripts/dependency-notices.js": "476924de22b259de614313b3550f6ae229c9fc30cc5613b098e772698b99ee87",
-    "scripts/package.js": "751e828a689a81b3c5d04bb62aaf6db8a86b5c59ddbc6b1d8d6f770d52425e8f"
+    "scripts/package.js": "751e828a689a81b3c5d04bb62aaf6db8a86b5c59ddbc6b1d8d6f770d52425e8f",
+    "gcm-logo-200.png": "30a8f01ef88c53a0cdae9ea6ad8c14984185304ebafb7a6b644e94ccc17dec21"
   }
 }
