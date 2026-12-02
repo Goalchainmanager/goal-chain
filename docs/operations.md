@@ -72,12 +72,11 @@ Record software/genesis hashes and last known height outside the node.
 and fenced from the network.** Restoring stale signing state can cause double
 signing, slashing and permanent tombstoning. Do not start two copies while
 "checking which works". If the latest safe signing state is unknown, stop and
-obtain a reviewed recovery plan; this guide does not claim an automated safe
-validator-key recovery procedure.
+obtain a recovery plan that verifies the latest signing state before activation.
 
 A non-signing full node can be rebuilt from the verified genesis and available
-peer history, but catch-up depends on peer retention. No trusted snapshot or
-state-sync service is promised here. Never enable unsafe reset commands against
+peer history; confirm that peers retain the required block range before rebuilding.
+Never enable unsafe reset commands against
 a signing validator without a separate reviewed procedure.
 
 ## RPC separation
@@ -86,5 +85,5 @@ The default node keeps all application RPC endpoints on loopback. If serving
 public EVM RPC, use a reviewed reverse proxy with TLS, a method allowlist,
 timeouts, request/body/batch limits, rate limits and monitoring. A validator
 sharing its CPU/disk with a busy RPC can suffer missed signatures. Prefer
-separate RPC full nodes as demand grows. No 100,000-client capacity guarantee
-or benchmark is claimed.
+separate RPC full nodes as demand grows. Size the RPC service using measured
+request rates, latency, resource usage and validator participation.
