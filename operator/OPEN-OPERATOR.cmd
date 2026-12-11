@@ -41,6 +41,5 @@ if errorlevel 1 (
 )
 echo.
 echo Help loaded. Actual password entry, recovery and signing must still be tested.
-echo This package is NOT an approved mainnet release.
 echo.
 cmd.exe /K
