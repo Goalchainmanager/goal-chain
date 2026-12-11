@@ -30,7 +30,7 @@ The source is pinned to Cosmos EVM v0.7.3, upstream commit
 1. [Build and verify from source](docs/build.md)
 2. [Install and synchronize a Linux full node](docs/node.md)
 3. [Create and protect an operator wallet](docs/wallet.md)
-4. [Become a validator, delegate and withdraw rewards](docs/staking.md)
+4. [Register, delegate, redelegate, undelegate and claim rewards](docs/staking.md)
 5. [Maintain and recover a node safely](docs/operations.md)
 6. [Architecture, monetary policy and authority](docs/architecture.md)
 7. [Software releases and checksums](docs/releases.md)
@@ -47,7 +47,8 @@ node scripts/build.js linux
 
 Validator registration is permissionless. Operators register on-chain and join
 the active set according to bonded stake; no team approval is required.
-See the [validator guide](docs/staking.md) for registration and delegation.
+See the [staking guide](docs/staking.md) for validator registration, delegation,
+redelegation, rewards and unbonding.
 
 Builds need Linux x86_64, Node.js 22+, Python 3.12+, Go 1.26.11,
 Protocol Buffers `protoc`, Git, tar and unzip/zip. They download verified
