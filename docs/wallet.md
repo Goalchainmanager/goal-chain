@@ -3,6 +3,8 @@
 The operator wallet authorizes staking/delegation transactions. It is separate
 from the consensus key stored on a VPS, a treasury allocation address and the
 2-of-3 monetary-policy authority. Running a node does not create a funded wallet.
+Follow the [staking guide](staking.md) for transaction commands and confirmation
+steps.
 
 ## Windows x64 operator client
 
@@ -81,5 +83,7 @@ The upstream constructor may touch a relative `data` directory before parsing
 
 Mainnet settings are EVM chain ID `716777`, GCM, 18 decimals, and the two HTTPS
 RPC URLs in `network/mainnet.json`. MetaMask handles EVM transfers and dApps;
-ordinary EVM send does not replace native Cosmos staking commands.
+ordinary EVM send does not replace native Cosmos staking commands. Use the
+[staking guide](staking.md) or the Explorer's GCM Wallet staking handoff for
+native staking actions.
 Never enter this operator recovery phrase into a website to "activate" staking.
